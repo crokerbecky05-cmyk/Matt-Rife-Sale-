@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comedy Live | Tickets</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #222}
+.logo{font-weight:900;font-size:22px;letter-spacing:3px}
+.logo span{color:#e63946}
+nav a{color:#aaa;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{min-height:80vh;display:flex;align-items:center;padding:60px 8%;
+background:linear-gradient(90deg,#080808 25%,rgba(0,0,0,.4)),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero-content{max-width:650px}
+.tag{color:#ff4b55;letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(45px,9vw,100px);line-height:.95;margin:20px 0;font-weight:900}
+h1 span{color:#e63946}
+.hero p{color:#bbb;font-size:17px;line-height:1.7}
+.btn{display:inline-block;background:#e63946;color:white;text-decoration:none;padding:16px 26px;border-radius:4px;margin-top:25px;font-weight:bold;cursor:pointer;border:0}
+section{padding:70px 8%}
+.section-title{font-size:35px;margin-bottom:30px}
+.event{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #292929;padding:25px 0;flex-wrap:wrap}
+.event h3{font-size:20px}
+.event p{color:#999;margin-top:8px}
+.price{font-size:19px;font-weight:bold}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#141414;padding:30px;border:1px solid #292929;border-radius:10px}
+.card h3{font-size:22px}
+.card .amount{font-size:32px;margin:20px 0;font-weight:bold}
+.card p{color:#aaa;line-height:1.7}
+.card button{width:100%}
+footer{text-align:center;padding:30px;color:#666;border-top:1px solid #222;font-size:13px}
+#booking{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal{background:#171717;padding:30px;border-radius:12px;width:100%;max-width:420px}
+.modal input,.modal select{width:100%;padding:13px;margin-top:12px;background:#222;color:white;border:1px solid #333;border-radius:5px}
+.modal h2{margin-bottom:12px}
+.close{float:right;cursor:pointer;color:#aaa;font-size:24px}
+@media(max-width:600px){
+header{padding:18px 5%}nav a{margin-left:10px;font-size:12px}
+.hero{min-height:70vh;padding:45px 6%}
+section{padding:55px 6%}
+.event{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">COMEDY<span>LIVE</span></div>
+<nav>
+<a href="#dates">Tour</a>
+<a href="#tickets">Tickets</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<div class="tag">LIVE COMEDY EXPERIENCE</div>
+<h1>LAUGH<br>UNTIL IT <span>HURTS.</span></h1>
+<p>An unforgettable night of comedy, crowd interaction,
+and nonstop laughter. Get your tickets before they're gone.</p>
+<a href="#tickets" class="btn">GET TICKETS →</a>
+</div>
+</div>
+
+<section id="dates">
+<h2 class="section-title">Upcoming Shows</h2>
+<div class="event">
+<div><h3>Live Comedy Night</h3><p>December 20 · New York</p></div>
+<div class="price">$45</div>
+<button class="btn" onclick="book('New York')">Book Now</button>
+</div>
+<div class="event">
+<div><h3>Comedy After Dark</h3><p>December 27 · Los Angeles</p></div>
+<div class="price">$55</div>
+<button class="btn" onclick="book('Los Angeles')">Book Now</button>
+</div>
+<div class="event">
+<div><h3>The Big Laugh</h3><p>January 10 · Chicago</p></div>
+<div class="price">$40</div>
+<button class="btn" onclick="book('Chicago')">Book Now</button>
+</div>
+</section>
+
+<section id="tickets">
+<h2 class="section-title">Choose Your Ticket</h2>
+<div class="tickets">
+<div class="card">
+<h3>General Admission</h3>
+<div class="amount">$45</div>
+<p>Standard entry<br>Live comedy show<br>First come seating</p>
+<button class="btn" onclick="book('General Admission')">Select Ticket</button>
+</div>
+<div class="card">
+<h3>VIP Experience</h3>
+<div class="amount">$95</div>
+<p>VIP entry<br>Premium seating<br>Exclusive experience</p>
+<button class="btn" onclick="book('VIP Experience')">Select Ticket</button>
+</div>
+<div class="card">
+<h3>Premium</h3>
+<div class="amount">$150</div>
+<p>Front section seating<br>Priority entry<br>Premium experience</p>
+<button class="btn" onclick="book('Premium')">Select Ticket</button>
+</div>
+</div>
+</section>
+
+<div id="booking">
+<div class="modal">
+<span class="close" onclick="closeBook()">×</span>
+<h2>Reserve Your Tickets</h2>
+<form onsubmit="submitBooking(event)">
+<input id="name" placeholder="Full name" required>
+<input id="email" type="email" placeholder="Email address" required>
+<select id="quantity">
+<option value="1">1 Ticket</option>
+<option value="2">2 Tickets</option>
+<option value="3">3 Tickets</option>
+<option value="4">4 Tickets</option>
+</select>
+<input id="selection" readonly>
+<button class="btn" style="width:100%">Continue</button>
+</form>
+</div>
+</div>
+
+<footer>
+COMEDY LIVE © 2026 · Unofficial fan-made concept · Not affiliated with Matt Rife
+</footer>
+
+<script>
+function book(choice){
+document.getElementById('selection').value=choice;
+document.getElementById('booking').style.display='flex';
+}
+function closeBook(){
+document.getElementById('booking').style.display='none';
+}
+function submitBooking(e){
+e.preventDefault();
+alert("Demo booking only! No payment or ticket has been processed.");
+closeBook();
+}
+</script>
+
+</body>
+</html>
